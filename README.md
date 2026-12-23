@@ -66,14 +66,18 @@ Vitals is a GNOME Shell extension for displaying your computer's temperature, vo
 
 ##### &nbsp;&nbsp;&nbsp;&nbsp;Remove existing copy of vitals - expert users only!
 
-    # rm -ri ~/.local/share/gnome-shell/extensions/Vitals@CoreCoding.com
+    rm -rI ~/.local/share/gnome-shell/extensions/Vitals@CoreCoding.com
 
 ### 2) Clone from GitHub
 
     mkdir -p ~/.local/share/gnome-shell/extensions
     git clone https://github.com/corecoding/Vitals.git ~/.local/share/gnome-shell/extensions/Vitals@CoreCoding.com -b develop
 
-### 3) Activate develop version
+### 3) Compile Schemas
+
+    glib-compile-schemas --strict ~/.local/share/gnome-shell/extensions/Vitals\@CoreCoding.com/schemas/
+
+### 4) Activate develop version
 
 #### Ubuntu/Debian/Fedora
 
@@ -98,7 +102,7 @@ Vitals was originally forked from [gnome-shell-extension-freon](https://github.c
 
 ### GNOME Theme
 * (battery | storage)-symbolic.svg - from [Adwaita Icon Theme](https://gitlab.gnome.org/GNOME/adwaita-icon-theme).
-* (memory | network* | system | voltage)-symbolic.svg - from [Icon Development Kit](https://gitlab.gnome.org/Teams/Design/icon-development-kit).
+* (memory | network* | swap | system | voltage)-symbolic.svg - from [Icon Development Kit](https://gitlab.gnome.org/Teams/Design/icon-development-kit).
 * fan-symbolic.svg - inherited from [Freon](https://github.com/UshakovVasilii/gnome-shell-extension-freon) project, with mild modifications.
 * (temperature | cpu)-symbolic.svg - designed by [daudix](https://github.com/daudix).
 
@@ -121,7 +125,3 @@ Sensor data is obtained from the system using hwmon and GTop. Core Coding and th
 [Please consider donating if you find this extension useful.](https://corecoding.com/donate.php)
 
 [gextension]: https://extensions.gnome.org/extension/1460/vitals/
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=corecoding/Vitals&type=Date)](https://star-history.com/#corecoding/Vitals&Date)
